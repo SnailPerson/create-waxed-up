@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "conditions": [
+    {
+      "type": "forge:or",
+      "values": [
+        {
+          "type": "forge:not",
+          "value": { "type": "forge:mod_loaded", "modid": "create" }
+        },
+        { "type": "waxedup:always_enable_crafting_table_recipes" }
+      ]
+    }
+  ],
+  "ingredients": [
+    { "item": "minecraft:spider_eye" },
+    { "item": "minecraft:spider_eye" },
+    { "item": "minecraft:spider_eye" },
+    { "item": "minecraft:copper_ingot" },
+    { "item": "minecraft:glass_bottle" }
+  ],
+  "result": {
+    "item": "waxedup:oxidiser"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "type": "create:filling",
+  "conditions": [
+    { "type": "forge:mod_loaded", "modid": "create" }
+  ],
+  "ingredients": [
+    { "item": "minecraft:glass_bottle" },
+    {
+      "amount": 250,
+      "fluid": "waxedup:oxidiser_mixture",
+      "nbt": {}
+    }
+  ],
+  "results": [
+    { "item": "waxedup:oxidiser" }
+  ]
+}

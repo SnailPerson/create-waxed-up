@@ -1,0 +1,19 @@
+{
+  "type": "create:mixing",
+  "conditions": [
+    { "type": "forge:mod_loaded", "modid": "create" }
+  ],
+  "heatRequirement": "heated",
+  "ingredients": [
+    { "item": "minecraft:spider_eye" },
+    { "item": "minecraft:spider_eye" },
+    { "item": "minecraft:spider_eye" },
+    { "item": "minecraft:copper_ingot" }
+  ],
+  "results": [
+    {
+      "amount": 250,
+      "fluid": "waxedup:oxidiser_mixture"
+    }
+  ]
+}

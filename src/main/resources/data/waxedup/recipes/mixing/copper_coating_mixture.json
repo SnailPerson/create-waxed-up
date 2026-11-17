@@ -1,0 +1,19 @@
+{
+  "type": "create:mixing",
+  "conditions": [
+    { "type": "forge:mod_loaded", "modid": "create" }
+  ],
+  "heatRequirement": "heated",
+  "ingredients": [
+    { "item": "minecraft:honeycomb" },
+    { "item": "minecraft:honeycomb" },
+    { "item": "minecraft:honeycomb" },
+    { "item": "minecraft:slime_ball" }
+  ],
+  "results": [
+    {
+      "amount": 250,
+      "fluid": "waxedup:copper_coating_mixture"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "neoforge:conditions": [
+    { "type": "neoforge:mod_loaded", "modid": "create" }
+  ],
+  "type": "create:mixing",
+  "heat_requirement": "heated",
+  "ingredients": [
+    { "item": "minecraft:honeycomb" },
+    { "item": "minecraft:honeycomb" },
+    { "item": "minecraft:honeycomb" },
+    { "item": "minecraft:slime_ball" }
+  ],
+  "results": [
+    {
+      "amount": 250,
+      "id": "waxedup:copper_coating_mixture"
+    }
+  ]
+}
