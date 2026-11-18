@@ -1,0 +1,17 @@
+{
+  "neoforge:conditions": [
+    { "type": "neoforge:mod_loaded", "modid": "create" }
+  ],
+  "type": "waxedup:copper_treatment_filling",
+  "ingredients": [
+    { "item": "minecraft:copper_block" },
+    {
+      "type": "neoforge:single",
+      "amount": 2,
+      "fluid": "waxedup:oxidiser_mixture"
+    }
+  ],
+  "results": [
+    { "id": "minecraft:exposed_copper" }
+  ]
+}

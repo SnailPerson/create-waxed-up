@@ -1,6 +1,7 @@
 package dev.mrmulle.waxedup;
 
 import dev.mrmulle.waxedup.integration.create.CreateDeployerIntegration;
+import dev.mrmulle.waxedup.integration.create.CreateSpoutIntegration;
 import dev.mrmulle.waxedup.registry.WaxedUpFluids;
 import dev.mrmulle.waxedup.registry.WaxedUpItems;
 import dev.mrmulle.waxedup.registry.WaxedUpSounds;
@@ -29,6 +30,7 @@ public final class WaxedUp {
         // dont touch create classes unless create is actully there
         if (ModList.get().isLoaded("create")) {
             CreateDeployerIntegration.register();
+            CreateSpoutIntegration.register(modBus);
         }
     }
 }

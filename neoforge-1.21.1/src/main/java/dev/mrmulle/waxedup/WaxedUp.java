@@ -1,6 +1,7 @@
 package dev.mrmulle.waxedup;
 
 import dev.mrmulle.waxedup.integration.create.CreateDeployerIntegration;
+import dev.mrmulle.waxedup.integration.create.CreateSpoutIntegration;
 import dev.mrmulle.waxedup.registry.WaxedUpConditions;
 import dev.mrmulle.waxedup.registry.WaxedUpFluids;
 import dev.mrmulle.waxedup.registry.WaxedUpItems;
@@ -27,6 +28,7 @@ public final class WaxedUp {
         // this class directly uses create api so only load it when safe
         if (ModList.get().isLoaded("create")) {
             CreateDeployerIntegration.register();
+            CreateSpoutIntegration.register(modBus);
         }
     }
 }

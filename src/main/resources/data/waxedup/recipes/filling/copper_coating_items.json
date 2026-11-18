@@ -1,0 +1,17 @@
+{
+  "type": "waxedup:copper_treatment_filling",
+  "conditions": [
+    { "type": "forge:mod_loaded", "modid": "create" }
+  ],
+  "ingredients": [
+    { "item": "minecraft:copper_block" },
+    {
+      "amount": 2,
+      "fluid": "waxedup:copper_coating_mixture",
+      "nbt": {}
+    }
+  ],
+  "results": [
+    { "item": "minecraft:waxed_copper_block" }
+  ]
+}
