@@ -22,6 +22,7 @@ import java.util.Locale;
 import java.util.Optional;
 
 public final class CreateDeployerIntegration {
+    // higher than creates normal recipe search so the spray wins
     private static final int RECIPE_PRIORITY = 100;
 
     private CreateDeployerIntegration() {
@@ -32,6 +33,7 @@ public final class CreateDeployerIntegration {
     }
 
     private static void addSprayRecipe(DeployerRecipeSearchEvent event) {
+        // slot 0 is the belt/depot item and slot 1 is whats in the deployer hand
         ItemStack processed = event.getInventory().getItem(0);
         ItemStack held = event.getInventory().getItem(1);
         if (!(held.getItem() instanceof CopperTreatmentItem spray)) {
@@ -45,6 +47,7 @@ public final class CreateDeployerIntegration {
                                                                     CopperTreatmentItem spray,
                                                                     ItemStack processed,
                                                                     ItemStack held) {
+        // make the recipe on demand, avoids a huge pile of copper json files
         Optional<ItemStack> output = spray.getTreatedItem(processed);
         if (output.isEmpty()) {
             return Optional.empty();
@@ -67,6 +70,7 @@ public final class CreateDeployerIntegration {
     }
 
     private static BlockPos getEffectPos(DeployerBlockEntity deployer) {
+        // roughly the point where the hand meets the belt
         BlockState state = deployer.getBlockState();
         Direction facing = state.hasProperty(BlockStateProperties.FACING)
                 ? state.getValue(BlockStateProperties.FACING)
@@ -89,6 +93,7 @@ public final class CreateDeployerIntegration {
 
         @Override
         public List<ItemStack> rollResults() {
+            // recipe search happens alot, result roll is the actual spray use
             if (level != null && !level.isClientSide) {
                 spray.playEffect(level, effectPos);
             }

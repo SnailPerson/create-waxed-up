@@ -35,6 +35,7 @@ public final class CopperTreatmentItem extends Item {
     }
 
     public Optional<BlockState> getTreatedState(BlockState state) {
+        // go through vanilla/neoforge maps so modded copper can work aswell
         return switch (treatment) {
             case WAX -> HoneycombItem.getWaxed(state);
             case OXIDISE -> WeatheringCopper.getNext(state.getBlock())
@@ -43,6 +44,7 @@ public final class CopperTreatmentItem extends Item {
     }
 
     public Optional<ItemStack> getTreatedItem(ItemStack input) {
+        // belt items arent placed yet so look at the block they would place
         if (!(input.getItem() instanceof BlockItem blockItem)) {
             return Optional.empty();
         }
@@ -60,6 +62,7 @@ public final class CopperTreatmentItem extends Item {
 
     @Override
     public InteractionResult useOn(UseOnContext context) {
+        // deployers using a block and players both end up in here
         Level level = context.getLevel();
         BlockPos pos = context.getClickedPos();
         Optional<BlockState> treated = getTreatedState(level.getBlockState(pos));
@@ -82,6 +85,7 @@ public final class CopperTreatmentItem extends Item {
     }
 
     public void playEffect(Level level, BlockPos pos) {
+        // vanilla wax sparkle plus the slightly random spray pitch
         if (treatment == Treatment.WAX) {
             level.levelEvent(null, 3003, pos, 0);
         }
@@ -102,6 +106,7 @@ public final class CopperTreatmentItem extends Item {
         }
 
         ItemStack stack = player.getItemInHand(hand);
+        // dont lose the actual bottle at zero durability
         EquipmentSlot slot = hand == InteractionHand.MAIN_HAND ? EquipmentSlot.MAINHAND : EquipmentSlot.OFFHAND;
         stack.hurtAndBreak(1, player, slot);
         if (stack.isEmpty()) {

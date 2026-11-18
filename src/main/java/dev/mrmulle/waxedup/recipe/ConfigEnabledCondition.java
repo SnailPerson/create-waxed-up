@@ -8,6 +8,7 @@ import net.minecraftforge.common.crafting.conditions.ICondition;
 import net.minecraftforge.common.crafting.conditions.IConditionSerializer;
 
 public final class ConfigEnabledCondition implements ICondition {
+    // used by the fallback recipe json when create is also installed
     public static final ResourceLocation ID = ResourceLocation.fromNamespaceAndPath(WaxedUp.MOD_ID, "always_enable_crafting_table_recipes");
     public static final Serializer SERIALIZER = new Serializer();
 
@@ -18,6 +19,7 @@ public final class ConfigEnabledCondition implements ICondition {
 
     @Override
     public boolean test(IContext context) {
+        // false means the other not-loaded condition decides it
         return WaxedUpConfig.ALWAYS_ENABLE_CRAFTING_TABLE_RECIPES.get();
     }
 

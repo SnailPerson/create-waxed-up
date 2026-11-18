@@ -11,6 +11,7 @@ import net.neoforged.neoforge.registries.NeoForgeRegistries;
 import java.util.function.Supplier;
 
 public final class WaxedUpConditions {
+    // neoforge wants custom recipe conditions registered by codec
     public static final DeferredRegister<MapCodec<? extends ICondition>> CONDITIONS =
             DeferredRegister.create(NeoForgeRegistries.Keys.CONDITION_CODECS, WaxedUp.MOD_ID);
     public static final Supplier<MapCodec<ConfigEnabledCondition>> ALWAYS_ENABLE_CRAFTING_TABLE_RECIPES =

@@ -9,6 +9,7 @@ import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
 
 public final class WaxedUpSounds {
+    // variable range event lets minecraft handle normal sound falloff
     public static final DeferredRegister<SoundEvent> SOUNDS = DeferredRegister.create(ForgeRegistries.SOUND_EVENTS, WaxedUp.MOD_ID);
     public static final RegistryObject<SoundEvent> SPRAY_USE = SOUNDS.register("spray_use",
             () -> SoundEvent.createVariableRangeEvent(ResourceLocation.fromNamespaceAndPath(WaxedUp.MOD_ID, "spray_use")));

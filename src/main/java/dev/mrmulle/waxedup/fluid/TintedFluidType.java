@@ -7,6 +7,7 @@ import net.minecraftforge.fluids.FluidType;
 import java.util.function.Consumer;
 
 public final class TintedFluidType extends FluidType {
+    // borrowing water textures keeps this tiny, color does the rest
     private static final ResourceLocation STILL_TEXTURE = ResourceLocation.fromNamespaceAndPath("minecraft", "block/water_still");
     private static final ResourceLocation FLOWING_TEXTURE = ResourceLocation.fromNamespaceAndPath("minecraft", "block/water_flow");
 
@@ -22,6 +23,7 @@ public final class TintedFluidType extends FluidType {
 
     @Override
     public void initializeClient(Consumer<IClientFluidTypeExtensions> consumer) {
+        // client only visual bits nothing gameplay related here
         consumer.accept(new IClientFluidTypeExtensions() {
             @Override
             public ResourceLocation getStillTexture() {

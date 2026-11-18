@@ -11,6 +11,7 @@ import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
 
 public final class WaxedUpFluids {
+    // fluid types hold behavior, fluids are the actual registry objects
     public static final DeferredRegister<FluidType> FLUID_TYPES = DeferredRegister.create(ForgeRegistries.Keys.FLUID_TYPES, WaxedUp.MOD_ID);
     public static final DeferredRegister<Fluid> FLUIDS = DeferredRegister.create(ForgeRegistries.FLUIDS, WaxedUp.MOD_ID);
 
@@ -19,6 +20,7 @@ public final class WaxedUpFluids {
     public static final RegistryObject<FluidType> OXIDISER_TYPE = FLUID_TYPES.register("oxidiser_mixture",
             () -> new TintedFluidType(0xFF268B78));
 
+    // source and flowing both need registering even though these mostly live in tanks
     public static final RegistryObject<ForgeFlowingFluid> COPPER_COATING = FLUIDS.register("copper_coating_mixture",
             () -> new ForgeFlowingFluid.Source(copperCoatingProperties()));
     public static final RegistryObject<ForgeFlowingFluid> FLOWING_COPPER_COATING = FLUIDS.register("flowing_copper_coating_mixture",

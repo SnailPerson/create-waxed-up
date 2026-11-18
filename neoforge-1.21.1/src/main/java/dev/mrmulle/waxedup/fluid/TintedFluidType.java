@@ -7,6 +7,7 @@ import net.neoforged.neoforge.fluids.FluidType;
 import java.util.function.Consumer;
 
 public final class TintedFluidType extends FluidType {
+    // reuse water sprites and tint em, no need for more textures
     private static final ResourceLocation STILL_TEXTURE = ResourceLocation.withDefaultNamespace("block/water_still");
     private static final ResourceLocation FLOWING_TEXTURE = ResourceLocation.withDefaultNamespace("block/water_flow");
 
@@ -22,6 +23,7 @@ public final class TintedFluidType extends FluidType {
 
     @Override
     public void initializeClient(Consumer<IClientFluidTypeExtensions> consumer) {
+        // only tells the renderer what this stuff should look like
         consumer.accept(new IClientFluidTypeExtensions() {
             @Override
             public ResourceLocation getStillTexture() {

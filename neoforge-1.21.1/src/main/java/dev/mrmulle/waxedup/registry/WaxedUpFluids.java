@@ -12,6 +12,7 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 import net.neoforged.neoforge.registries.NeoForgeRegistries;
 
 public final class WaxedUpFluids {
+    // type is the rules/color while these fluid entries are what tanks store
     public static final DeferredRegister<FluidType> FLUID_TYPES = DeferredRegister.create(NeoForgeRegistries.Keys.FLUID_TYPES, WaxedUp.MOD_ID);
     public static final DeferredRegister<Fluid> FLUIDS = DeferredRegister.create(BuiltInRegistries.FLUID, WaxedUp.MOD_ID);
 
@@ -20,6 +21,7 @@ public final class WaxedUpFluids {
     public static final DeferredHolder<FluidType, FluidType> OXIDISER_TYPE = FLUID_TYPES.register("oxidiser_mixture",
             () -> new TintedFluidType(0xFF268B78));
 
+    // still need flowing variants even if players mostly see this in a basin
     public static final DeferredHolder<Fluid, BaseFlowingFluid> COPPER_COATING = FLUIDS.register("copper_coating_mixture",
             () -> new BaseFlowingFluid.Source(copperCoatingProperties()));
     public static final DeferredHolder<Fluid, BaseFlowingFluid> FLOWING_COPPER_COATING = FLUIDS.register("flowing_copper_coating_mixture",

@@ -25,6 +25,7 @@ import java.util.Locale;
 import java.util.Optional;
 
 public final class CreateDeployerIntegration {
+    // high enough to beat normal deploying recipies
     private static final int RECIPE_PRIORITY = 100;
 
     private CreateDeployerIntegration() {
@@ -35,6 +36,7 @@ public final class CreateDeployerIntegration {
     }
 
     private static void addSprayRecipe(DeployerRecipeSearchEvent event) {
+        // processed item first, tool sitting in deployer second
         ItemStack processed = event.getInventory().getItem(0);
         ItemStack held = event.getInventory().getItem(1);
         if (!(held.getItem() instanceof CopperTreatmentItem spray)) {
@@ -48,6 +50,7 @@ public final class CreateDeployerIntegration {
                                                                                  CopperTreatmentItem spray,
                                                                                  ItemStack processed,
                                                                                  ItemStack held) {
+        // dynamic recipe means addon copper works without hardcoding every block
         Optional<ItemStack> output = spray.getTreatedItem(processed);
         if (output.isEmpty()) {
             return Optional.empty();
@@ -70,6 +73,7 @@ public final class CreateDeployerIntegration {
     }
 
     private static BlockPos getEffectPos(DeployerBlockEntity deployer) {
+        // just used for particles and sound location
         BlockState state = deployer.getBlockState();
         Direction facing = state.hasProperty(BlockStateProperties.FACING)
                 ? state.getValue(BlockStateProperties.FACING)
@@ -92,6 +96,7 @@ public final class CreateDeployerIntegration {
 
         @Override
         public List<ItemStack> rollResults(RandomSource random) {
+            // only play this when processing finishes not every recipe lookup
             if (level != null && !level.isClientSide) {
                 spray.playEffect(level, effectPos);
             }

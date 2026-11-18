@@ -29,6 +29,7 @@ import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 import java.util.Optional;
 
 public final class WaxedUpEvents {
+    // one recipe batch is exactly one bottle
     private static final int BOTTLE_VOLUME = 250;
 
     private WaxedUpEvents() {
@@ -36,6 +37,7 @@ public final class WaxedUpEvents {
 
     @SubscribeEvent(priority = EventPriority.LOWEST)
     public static void treatPlacedCopper(BlockEvent.EntityPlaceEvent event) {
+        // offhand auto spray stays serverside so it doesnt get ran twice
         if (!(event.getEntity() instanceof Player player)
                 || !(event.getLevel() instanceof Level level)
                 || level.isClientSide) {
@@ -53,6 +55,7 @@ public final class WaxedUpEvents {
         }
 
         BlockPos pos = event.getPos();
+        // replace the state right after placement then eat one use
         level.setBlock(pos, treated.get(), Block.UPDATE_ALL);
         treatment.playEffect(level, pos);
         treatment.consumeUse(player, InteractionHand.OFF_HAND);
@@ -60,6 +63,7 @@ public final class WaxedUpEvents {
 
     @SubscribeEvent(priority = EventPriority.HIGH)
     public static void fillBottleFromTank(PlayerInteractEvent.RightClickBlock event) {
+        // neoforge cap lookup for basins tanks and whatever other fluid block
         ItemStack held = event.getItemStack();
         if (!held.is(Items.GLASS_BOTTLE)) {
             return;
@@ -96,6 +100,7 @@ public final class WaxedUpEvents {
     }
 
     private static BottleMatch findBottleMatch(IFluidHandler handler) {
+        // dont assume the coating is always in tank slot zero
         for (int tank = 0; tank < handler.getTanks(); tank++) {
             FluidStack contents = handler.getFluidInTank(tank);
             if (contents.getAmount() < BOTTLE_VOLUME) {

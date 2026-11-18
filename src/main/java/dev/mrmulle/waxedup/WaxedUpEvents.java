@@ -29,6 +29,7 @@ import net.minecraftforge.fluids.capability.IFluidHandler;
 import java.util.Optional;
 
 public final class WaxedUpEvents {
+    // one recipe batch is exactly one bottle
     private static final int BOTTLE_VOLUME = 250;
 
     private WaxedUpEvents() {
@@ -36,6 +37,7 @@ public final class WaxedUpEvents {
 
     @SubscribeEvent(priority = EventPriority.LOWEST)
     public static void treatPlacedCopper(BlockEvent.EntityPlaceEvent event) {
+        // offhand auto spray only runs server side or it would do it twice
         if (!(event.getEntity() instanceof Player player)
                 || !(event.getLevel() instanceof Level level)
                 || level.isClientSide) {
@@ -53,6 +55,7 @@ public final class WaxedUpEvents {
         }
 
         BlockPos pos = event.getPos();
+        // swap the fresh placed state before anyone starts ticking it
         level.setBlock(pos, treated.get(), Block.UPDATE_ALL);
         treatment.playEffect(level, pos);
         treatment.consumeUse(player, InteractionHand.OFF_HAND);
@@ -60,6 +63,7 @@ public final class WaxedUpEvents {
 
     @SubscribeEvent(priority = EventPriority.HIGH)
     public static void fillBottleFromTank(PlayerInteractEvent.RightClickBlock event) {
+        // lets tanks and basins be bottled without create needing a special item
         ItemStack held = event.getItemStack();
         if (!held.is(Items.GLASS_BOTTLE)) {
             return;
@@ -103,6 +107,7 @@ public final class WaxedUpEvents {
     }
 
     private static BottleMatch findBottleMatch(IFluidHandler handler) {
+        // some blocks have more than one tank so look through all of em
         for (int tank = 0; tank < handler.getTanks(); tank++) {
             FluidStack contents = handler.getFluidInTank(tank);
             if (contents.getAmount() < BOTTLE_VOLUME) {

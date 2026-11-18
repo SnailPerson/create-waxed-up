@@ -11,6 +11,7 @@ public final class WaxedUpConfig {
     static {
         ModConfigSpec.Builder builder = new ModConfigSpec.Builder();
 
+        // recipe switch is seperate since it may need a datapack reload
         builder.push("recipes");
         ALWAYS_ENABLE_CRAFTING_TABLE_RECIPES = builder
                 .comment("Enable the shapeless crafting-table recipes even when Create is installed.",
@@ -18,6 +19,7 @@ public final class WaxedUpConfig {
                 .define("alwaysEnableCraftingTableRecipes", false);
         builder.pop();
 
+        // durability is read live from this config instead of hard coded
         builder.push("items");
         WAX_MAX_USE = builder
                 .comment("Maximum uses of a Copper Coating bottle.")

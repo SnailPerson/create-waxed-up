@@ -11,6 +11,7 @@ public final class WaxedUpConfig {
     static {
         ForgeConfigSpec.Builder builder = new ForgeConfigSpec.Builder();
 
+        // recipe switch is seperate since it may need a datapack reload
         builder.push("recipes");
         ALWAYS_ENABLE_CRAFTING_TABLE_RECIPES = builder
                 .comment("Enable the shapeless crafting-table recipes even when Create is installed.",
@@ -18,6 +19,7 @@ public final class WaxedUpConfig {
                 .define("alwaysEnableCraftingTableRecipes", false);
         builder.pop();
 
+        // these are read by the item for max damage, defaults still 128
         builder.push("items");
         WAX_MAX_USE = builder
                 .comment("Maximum uses of a Copper Coating bottle.")

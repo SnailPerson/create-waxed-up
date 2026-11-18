@@ -13,9 +13,11 @@ import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
 
 public final class WaxedUpItems {
+    // deferred registers keep forge happy during mod loading
     public static final DeferredRegister<Item> ITEMS = DeferredRegister.create(ForgeRegistries.ITEMS, WaxedUp.MOD_ID);
     public static final DeferredRegister<CreativeModeTab> TABS = DeferredRegister.create(Registries.CREATIVE_MODE_TAB, WaxedUp.MOD_ID);
 
+    // base durability is needed for the bar, getMaxDamage reads the real config value
     public static final RegistryObject<CopperTreatmentItem> COPPER_COATING = ITEMS.register("copper_coating",
             () -> new CopperTreatmentItem(CopperTreatmentItem.Treatment.WAX, new Item.Properties().durability(128)));
     public static final RegistryObject<CopperTreatmentItem> OXIDISER = ITEMS.register("oxidiser",

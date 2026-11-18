@@ -35,6 +35,7 @@ public final class CopperTreatmentItem extends Item {
     }
 
     public Optional<BlockState> getTreatedState(BlockState state) {
+        // use vanilla maps here, create and addons can plug their copper into them too
         return switch (treatment) {
             case WAX -> HoneycombItem.getWaxed(state);
             case OXIDISE -> WeatheringCopper.getNext(state.getBlock())
@@ -43,6 +44,7 @@ public final class CopperTreatmentItem extends Item {
     }
 
     public Optional<ItemStack> getTreatedItem(ItemStack input) {
+        // belt items arent placed yet so test the blocks default state instead
         if (!(input.getItem() instanceof BlockItem blockItem)) {
             return Optional.empty();
         }
@@ -60,6 +62,7 @@ public final class CopperTreatmentItem extends Item {
 
     @Override
     public InteractionResult useOn(UseOnContext context) {
+        // this path is shared by players and a deployer pointing at a block
         Level level = context.getLevel();
         BlockPos pos = context.getClickedPos();
         Optional<BlockState> treated = getTreatedState(level.getBlockState(pos));
@@ -82,6 +85,7 @@ public final class CopperTreatmentItem extends Item {
     }
 
     public void playEffect(Level level, BlockPos pos) {
+        // keep the vanilla wax particles but use our spray sound for both types
         if (treatment == Treatment.WAX) {
             level.levelEvent(null, 3003, pos, 0);
         }
@@ -102,6 +106,7 @@ public final class CopperTreatmentItem extends Item {
         }
 
         ItemStack stack = player.getItemInHand(hand);
+        // bottle comes back when the last bit has been used up
         stack.hurtAndBreak(1, player, brokenPlayer -> brokenPlayer.broadcastBreakEvent(hand));
         if (stack.isEmpty()) {
             player.setItemInHand(hand, new ItemStack(Items.GLASS_BOTTLE));

@@ -17,12 +17,14 @@ public final class WaxedUp {
     public static final String MOD_ID = "waxedup";
 
     public WaxedUp(IEventBus modBus, ModContainer modContainer) {
+        // most of the setup lives here so its easy to find later
         modContainer.registerConfig(ModConfig.Type.COMMON, WaxedUpConfig.SPEC, "waxedup-common.toml");
         WaxedUpItems.register(modBus);
         WaxedUpFluids.register(modBus);
         WaxedUpSounds.register(modBus);
         WaxedUpConditions.register(modBus);
         NeoForge.EVENT_BUS.register(WaxedUpEvents.class);
+        // this class directly uses create api so only load it when safe
         if (ModList.get().isLoaded("create")) {
             CreateDeployerIntegration.register();
         }
