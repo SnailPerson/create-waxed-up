@@ -7,7 +7,7 @@
     { "item": "minecraft:copper_block" },
     {
       "type": "neoforge:single",
-      "amount": 2,
+      "amount": 3,
       "fluid": "waxedup:oxidiser_mixture"
     }
   ],

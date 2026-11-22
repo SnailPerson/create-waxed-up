@@ -6,7 +6,7 @@
   "ingredients": [
     { "item": "minecraft:copper_block" },
     {
-      "amount": 2,
+      "amount": 3,
       "fluid": "waxedup:oxidiser_mixture",
       "nbt": {}
     }
