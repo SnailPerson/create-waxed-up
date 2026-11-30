@@ -1,5 +1,6 @@
 package dev.mrmulle.waxedup;
 
+import dev.mrmulle.waxedup.integration.create.CreateOxidationIntegration;
 import dev.mrmulle.waxedup.item.CopperTreatmentItem;
 import dev.mrmulle.waxedup.registry.WaxedUpFluids;
 import dev.mrmulle.waxedup.registry.WaxedUpItems;
@@ -20,13 +21,19 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.Fluid;
 import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.ModList;
 import net.neoforged.neoforge.capabilities.Capabilities;
+import net.neoforged.neoforge.common.util.BlockSnapshot;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 import net.neoforged.neoforge.event.level.BlockEvent;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 
+import java.util.HashSet;
+import java.util.LinkedHashMap;
+import java.util.Map;
 import java.util.Optional;
+import java.util.Set;
 
 public final class WaxedUpEvents {
     // one recipe batch is exactly one bottle
@@ -37,26 +44,55 @@ public final class WaxedUpEvents {
 
     @SubscribeEvent(priority = EventPriority.LOWEST)
     public static void treatPlacedCopper(BlockEvent.EntityPlaceEvent event) {
-        // offhand auto spray stays serverside so it doesnt get ran twice
+        // server only or itll spray twice
         if (!(event.getEntity() instanceof Player player)
                 || !(event.getLevel() instanceof Level level)
-                || level.isClientSide) {
+                || level.isClientSide
+                || !(player.getOffhandItem().getItem() instanceof CopperTreatmentItem)) {
             return;
         }
 
+        if (event instanceof BlockEvent.EntityMultiPlaceEvent multiPlace) {
+            // whole tank layer comes thru here, same pos can show up twice
+            Set<BlockPos> seen = new HashSet<>();
+            Map<BlockPos, Block> placedBlocks = new LinkedHashMap<>();
+            for (BlockSnapshot snapshot : multiPlace.getReplacedBlockSnapshots()) {
+                BlockPos pos = snapshot.getPos();
+                Block placedBlock = level.getBlockState(pos).getBlock();
+                if (seen.add(pos) && !snapshot.getState().is(placedBlock)) {
+                    placedBlocks.put(pos, placedBlock);
+                }
+            }
+            placedBlocks.forEach((pos, placedBlock) ->
+                    treatBlock(level, pos, placedBlock, player, !pos.equals(event.getPos())));
+        } else {
+            treatBlock(level, event.getPos(), event.getPlacedBlock().getBlock(), player, false);
+        }
+    }
+
+    private static void treatBlock(Level level, BlockPos pos, Block placedBlock, Player player,
+                                   boolean additionalBlock) {
+        // check offhand again it might be an empty bottle halfway thru
         ItemStack offhand = player.getOffhandItem();
         if (!(offhand.getItem() instanceof CopperTreatmentItem treatment)) {
             return;
         }
 
-        Optional<BlockState> treated = treatment.getTreatedState(event.getPlacedBlock());
-        if (treated.isEmpty()) {
+        // doors n stuff can already of changed when the other half updates
+        BlockState state = level.getBlockState(pos);
+        if (!state.is(placedBlock)) {
             return;
         }
 
-        BlockPos pos = event.getPos();
-        // replace the state right after placement then eat one use
-        level.setBlock(pos, treated.get(), Block.UPDATE_ALL);
+        Optional<BlockState> treated = treatment.getTreatedState(state);
+        // oxidation addon done the first one already, only do the extra ones here or itll go twice
+        boolean changed = treated.isPresent()
+                ? level.setBlock(pos, treated.get(), Block.UPDATE_ALL)
+                : additionalBlock && ModList.get().isLoaded("createoxidized")
+                        && CreateOxidationIntegration.treatAdditionalBlock(level, pos, state, treatment.getTreatment());
+        if (!changed) {
+            return;
+        }
         treatment.playEffect(level, pos);
         treatment.consumeUse(player, InteractionHand.OFF_HAND);
     }

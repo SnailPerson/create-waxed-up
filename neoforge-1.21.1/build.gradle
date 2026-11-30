@@ -48,9 +48,15 @@ sourceSets.main.resources { srcDir 'src/generated/resources' }
 
 repositories {
     maven { url = 'https://maven.createmod.net' }
+    maven {
+        url = 'https://api.modrinth.com/maven'
+        content { includeModule('maven.modrinth', 'create-oxidation') }
+    }
 }
 
 dependencies {
+    compileOnly("maven.modrinth:create-oxidation:DwIGzdFq")
+
     // Compile the optional Deployer bridge without making Create a required runtime dependency.
     compileOnly("com.simibubi.create:create-${minecraft_version}:${create_version}") { transitive = false }
     compileOnly "net.createmod.ponder:ponder-neoforge:${ponder_version}"

@@ -1,6 +1,7 @@
 package dev.mrmulle.waxedup.item;
 
 import dev.mrmulle.waxedup.WaxedUpConfig;
+import dev.mrmulle.waxedup.integration.create.CreateOxidationIntegration;
 import dev.mrmulle.waxedup.registry.WaxedUpSounds;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
@@ -22,6 +23,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.WeatheringCopper;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.gameevent.GameEvent;
+import net.neoforged.fml.ModList;
 
 import java.util.List;
 import java.util.Optional;
@@ -49,7 +51,16 @@ public final class CopperTreatmentItem extends Item {
             return Optional.empty();
         }
 
-        return getTreatedState(blockItem.getBlock().defaultBlockState())
+        BlockState state = blockItem.getBlock().defaultBlockState();
+        // pipe stage is on the stack so let the addon do it if its there
+        if (ModList.get().isLoaded("createoxidized")) {
+            Optional<ItemStack> result = CreateOxidationIntegration.treatItem(input, state, treatment);
+            if (result.isPresent()) {
+                return result;
+            }
+        }
+
+        return getTreatedState(state)
                 .map(BlockState::getBlock)
                 .map(Block::asItem)
                 .filter(item -> item != Items.AIR && item != input.getItem())

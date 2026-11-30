@@ -49,11 +49,17 @@ sourceSets.main.resources { srcDir 'src/generated/resources' }
 
 repositories {
     maven { url = 'https://maven.createmod.net' }
+    maven {
+        url = 'https://api.modrinth.com/maven'
+        content { includeModule('maven.modrinth', 'create-oxidation') }
+    }
     maven { url = 'https://maven.ithundxr.dev/mirror' }
     maven { url = 'https://raw.githubusercontent.com/Fuzss/modresources/main/maven/' }
 }
 
 dependencies {
+    compileOnly(fg.deobf("maven.modrinth:create-oxidation:aeaaNBqu"))
+
     minecraft "net.minecraftforge:forge:${minecraft_version}-${forge_version}"
 
     // Compile the optional Deployer bridge without making Create a required runtime dependency.
