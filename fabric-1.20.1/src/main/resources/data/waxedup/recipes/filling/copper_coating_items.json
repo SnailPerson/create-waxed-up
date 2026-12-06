@@ -1,0 +1,25 @@
+{
+  "type": "waxedup:copper_treatment_filling",
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:all_mods_loaded",
+      "values": [
+        "create"
+      ]
+    }
+  ],
+  "ingredients": [
+    {
+      "item": "minecraft:copper_block"
+    },
+    {
+      "fluid": "waxedup:copper_coating_mixture",
+      "amount": 243
+    }
+  ],
+  "results": [
+    {
+      "item": "minecraft:waxed_copper_block"
+    }
+  ]
+}

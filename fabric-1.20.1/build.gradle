@@ -1,0 +1,48 @@
+plugins {
+    id 'fabric-loom' version '1.10.5'
+}
+
+version = mod_version
+group = 'dev.mrmulle.waxedup'
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(17)
+
+repositories {
+    mavenCentral()
+    maven { url = 'https://mvn.devos.one/snapshots/' }
+    maven { url = 'https://mvn.devos.one/releases/' }
+    maven { url = 'https://maven.createmod.net/' }
+    maven { url = 'https://raw.githubusercontent.com/Fuzss/modresources/main/maven/' }
+    maven { url = 'https://maven.jamieswhiteshirt.com/libs-release/' }
+}
+
+dependencies {
+    minecraft "com.mojang:minecraft:${minecraft_version}"
+    mappings loom.officialMojangMappings()
+    modImplementation "net.fabricmc:fabric-loader:${loader_version}"
+    modImplementation "net.fabricmc.fabric-api:fabric-api:${fabric_version}"
+    def createScope = project.hasProperty('withoutCreate') ? 'modCompileOnly' : 'modImplementation'
+    add(createScope, "com.simibubi.create:create-fabric:${create_version}") {
+        exclude group: 'net.fabricmc', module: 'fabric-loader'
+        exclude group: 'net.fabricmc.fabric-api'
+        exclude group: 'dev.engine-room.flywheel', module: 'flywheel-fabric-api-1.20.1'
+    }
+}
+
+tasks.named('processResources', ProcessResources) {
+    inputs.property 'version', version
+    filesMatching('fabric.mod.json') {
+        expand version: version
+    }
+    from('../src/main/resources') {
+        include 'assets/**'
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}
+
+tasks.named('jar', Jar) {
+    from('../LICENSE')
+}

@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "id": "waxedup",
+  "version": "${version}",
+  "name": "Create: Waxed Up",
+  "description": "Small-batch copper care for Create: automatic waxing and controlled oxidation.",
+  "authors": ["Mr.Mulle"],
+  "license": "MIT",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["dev.mrmulle.waxedup.WaxedUp"],
+    "client": ["dev.mrmulle.waxedup.WaxedUpClient"]
+  },
+  "mixins": ["waxedup.mixins.json"],
+  "depends": {
+    "fabricloader": ">=0.17.2",
+    "fabric-api": ">=0.92.6",
+    "minecraft": "1.20.1",
+    "java": ">=17"
+  },
+  "suggests": {
+    "create": ">=6.0.8.1"
+  }
+}
