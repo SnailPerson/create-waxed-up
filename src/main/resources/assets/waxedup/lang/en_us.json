@@ -4,6 +4,8 @@
   "itemGroup.waxedup": "Create: Waxed Up",
   "fluid_type.waxedup.copper_coating_mixture": "Copper Coating Mixture",
   "fluid_type.waxedup.oxidiser_mixture": "Oxidiser Mixture",
+  "block.waxedup.copper_coating_mixture": "Copper Coating Mixture",
+  "block.waxedup.oxidiser_mixture": "Oxidiser Mixture",
   "subtitles.waxedup.spray_use": "Copper treatment sprays",
   "tooltip.waxedup.copper_coating": "A honey comb wax based mixture used to wax copper blocks. Auto-Waxes placed blocks when held in offhand!",
   "tooltip.waxedup.oxidiser": "An oxidising accelerant used to oxidise copper blocks by one stage, every use! Works from the offhand too."

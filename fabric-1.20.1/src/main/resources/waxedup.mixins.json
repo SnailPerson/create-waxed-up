@@ -1,0 +1,8 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "dev.mrmulle.waxedup.mixin",
+  "compatibilityLevel": "JAVA_17",
+  "mixins": ["BlockItemMixin"],
+  "injectors": { "defaultRequire": 1 }
+}
